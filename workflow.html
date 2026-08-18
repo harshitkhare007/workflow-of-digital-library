@@ -1,0 +1,1095 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Digital Library – Website Design</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+  @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap');
+  *{box-sizing:border-box;margin:0;padding:0;}
+
+  :root{
+    --bg:#f0f4ff;
+    --white:rgba(255,255,255,0.85);
+    --glass:rgba(255,255,255,0.6);
+    --border:rgba(139,92,246,0.18);
+    --shadow:0 4px 28px rgba(99,102,241,0.1);
+    --text:#1e1b4b;
+    --muted:#64748b;
+    --accent:#6366f1;
+    --accent2:#8b5cf6;
+  }
+
+  ::-webkit-scrollbar{width:6px}
+  ::-webkit-scrollbar-track{background:transparent}
+  ::-webkit-scrollbar-thumb{background:rgba(139,92,246,0.35);border-radius:6px}
+
+  body{
+    font-family:'Inter',sans-serif;
+    background:#f0f4ff;
+    min-height:100vh;
+    color:var(--text);
+    overflow-x:hidden;
+    position:relative;
+  }
+
+  /* ── aurora bg ── */
+  body::before{
+    content:'';position:fixed;inset:0;z-index:0;pointer-events:none;
+    background:
+      radial-gradient(ellipse 70% 60% at 0% 0%,   rgba(186,230,253,0.95)  0%,transparent 55%),
+      radial-gradient(ellipse 65% 55% at 100% 0%,  rgba(233,213,255,0.9)   0%,transparent 55%),
+      radial-gradient(ellipse 65% 55% at 100% 100%,rgba(187,247,208,0.85)  0%,transparent 55%),
+      radial-gradient(ellipse 60% 50% at 0%   100%,rgba(254,215,170,0.85)  0%,transparent 55%),
+      radial-gradient(ellipse 80% 70% at 50%  50%, rgba(224,231,255,0.75)  0%,transparent 65%);
+    background-color:#eef2ff;
+    animation:aurora 16s ease-in-out infinite alternate;
+  }
+  body::after{
+    content:'';position:fixed;inset:0;z-index:0;pointer-events:none;
+    background:
+      radial-gradient(ellipse 40% 35% at 25% 35%,rgba(251,207,232,0.5) 0%,transparent 60%),
+      radial-gradient(ellipse 35% 30% at 75% 65%,rgba(167,243,208,0.4) 0%,transparent 60%),
+      radial-gradient(ellipse 30% 28% at 60% 20%,rgba(196,181,253,0.4) 0%,transparent 60%);
+    animation:aurora2 22s ease-in-out infinite alternate-reverse;
+  }
+  @keyframes aurora{
+    0%  {filter:hue-rotate(0deg)   saturate(1)   brightness(1);}
+    50% {filter:hue-rotate(22deg)  saturate(1.12) brightness(1.03);}
+    100%{filter:hue-rotate(-18deg) saturate(1.18) brightness(1.02);}
+  }
+  @keyframes aurora2{
+    0%  {filter:hue-rotate(0deg)   saturate(1.1);}
+    100%{filter:hue-rotate(-28deg) saturate(1.25);}
+  }
+
+  /* ── page wrapper ── */
+  .page-wrap{position:relative;z-index:1;padding:36px 24px 70px;max-width:1100px;margin:0 auto;}
+
+  /* ══════ DESIGN PAGE TITLE ══════ */
+  .design-title{text-align:center;margin-bottom:50px;}
+  .design-title .eyebrow{
+    display:inline-block;background:rgba(99,102,241,0.1);
+    border:1px solid rgba(99,102,241,0.2);border-radius:20px;
+    padding:5px 16px;font-size:12px;font-weight:700;
+    color:#4f46e5;letter-spacing:1px;text-transform:uppercase;margin-bottom:14px;
+  }
+  .design-title h1{
+    font-family:'Poppins',sans-serif;
+    font-size:40px;font-weight:900;line-height:1.15;
+    background:linear-gradient(100deg,#0ea5e9,#6366f1,#a855f7,#ec4899);
+    -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+    margin-bottom:10px;
+  }
+  .design-title p{font-size:15px;color:var(--muted);max-width:520px;margin:0 auto;}
+
+  /* ══════ SECTION LABEL ══════ */
+  .sec-label{
+    display:flex;align-items:center;gap:10px;margin-bottom:16px;
+  }
+  .sec-label .badge{
+    background:linear-gradient(135deg,#6366f1,#8b5cf6);
+    color:#fff;border-radius:8px;padding:4px 12px;
+    font-size:11px;font-weight:800;letter-spacing:0.5px;text-transform:uppercase;
+  }
+  .sec-label h2{font-size:18px;font-weight:800;color:var(--text);}
+  .sec-label p{font-size:12px;color:var(--muted);margin-top:2px;}
+
+  /* ══════ MOCKUP SHELL ══════ */
+  .mockup-shell{
+    background:var(--white);
+    backdrop-filter:blur(18px);
+    border:1.5px solid rgba(255,255,255,0.95);
+    border-radius:24px;
+    box-shadow:0 8px 48px rgba(99,102,241,0.13),0 2px 0 rgba(255,255,255,0.9) inset;
+    overflow:hidden;
+    margin-bottom:40px;
+  }
+
+  /* browser chrome */
+  .browser-bar{
+    background:rgba(245,243,255,0.95);
+    border-bottom:1.5px solid rgba(139,92,246,0.12);
+    padding:10px 18px;
+    display:flex;align-items:center;gap:12px;
+  }
+  .dots{display:flex;gap:6px;}
+  .dot-r{width:12px;height:12px;border-radius:50%;background:#f87171;}
+  .dot-y{width:12px;height:12px;border-radius:50%;background:#fbbf24;}
+  .dot-g{width:12px;height:12px;border-radius:50%;background:#4ade80;}
+  .url-bar{
+    flex:1;background:rgba(255,255,255,0.9);
+    border:1px solid rgba(139,92,246,0.15);border-radius:8px;
+    padding:5px 14px;font-size:12px;color:#6366f1;font-weight:500;
+  }
+
+  /* ══════ HEADER MOCKUP ══════ */
+  .m-header{
+    background:linear-gradient(135deg,rgba(255,255,255,0.82),rgba(240,235,255,0.88));
+    backdrop-filter:blur(16px);
+    border-bottom:1.5px solid rgba(139,92,246,0.12);
+    padding:16px 28px;
+    display:flex;align-items:center;justify-content:space-between;
+    position:relative;
+  }
+  .m-header .skills-pill{
+    background:linear-gradient(135deg,#f59e0b,#f97316);
+    color:#fff;border-radius:10px;padding:7px 14px;
+    font-size:12px;font-weight:700;
+    box-shadow:0 2px 12px rgba(249,115,22,0.3);
+    animation:glow 2.5s infinite;
+  }
+  @keyframes glow{
+    0%,100%{box-shadow:0 2px 10px rgba(249,115,22,0.25);}
+    50%    {box-shadow:0 4px 22px rgba(249,115,22,0.55);}
+  }
+  .m-header .brand{text-align:center;flex:1;}
+  .m-header .brand .logo{font-size:28px;margin-bottom:2px;}
+  .m-header .brand h1{
+    font-size:22px;font-weight:900;
+    background:linear-gradient(90deg,#0ea5e9,#8b5cf6,#ec4899);
+    -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  }
+  .m-header .brand p{font-size:11px;color:#6366f1;}
+  .m-header .wiki-pill{
+    background:rgba(255,255,255,0.8);
+    border:1px solid rgba(139,92,246,0.25);
+    border-radius:10px;padding:7px 14px;
+    font-size:12px;font-weight:600;color:#4f46e5;
+    display:flex;align-items:center;gap:6px;
+  }
+
+  /* ══════ BODY LAYOUT ══════ */
+  .m-body{
+    display:flex;min-height:520px;
+    background:rgba(240,244,255,0.4);
+  }
+
+  /* sidebar */
+  .m-sidebar{
+    width:220px;flex-shrink:0;
+    padding:16px 14px;
+    border-right:1.5px solid rgba(139,92,246,0.1);
+    background:rgba(255,255,255,0.45);
+    display:flex;flex-direction:column;gap:7px;
+    overflow:hidden;
+  }
+  .m-sidebar .s-label{
+    font-size:9px;font-weight:800;text-transform:uppercase;
+    letter-spacing:1.5px;color:rgba(99,102,241,0.5);
+    margin-bottom:4px;padding-left:4px;
+  }
+  .m-cat{
+    border-radius:10px;padding:9px 12px;
+    display:flex;align-items:center;gap:8px;
+    font-size:11px;font-weight:700;
+    cursor:pointer;transition:all 0.2s;
+    box-shadow:0 1px 6px rgba(0,0,0,0.05);
+  }
+  .m-cat .ico{font-size:16px;flex-shrink:0;}
+  .m-cat .nm{line-height:1.2;}
+  .m-cat .nm small{font-weight:400;font-size:9px;opacity:0.6;display:block;}
+  .cat-1{background:linear-gradient(135deg,#fff0f3,#ffe4e8);border:1px solid rgba(244,63,94,0.25);color:#9f1239;}
+  .cat-2{background:linear-gradient(135deg,#fffbeb,#fef3c7);border:1px solid rgba(245,158,11,0.25);color:#78350f;}
+  .cat-3{background:linear-gradient(135deg,#f0f9ff,#e0f2fe);border:1px solid rgba(14,165,233,0.25);color:#0c4a6e;}
+  .cat-4{background:linear-gradient(135deg,#f0fdf4,#dcfce7);border:1px solid rgba(34,197,94,0.25);color:#14532d;}
+  .cat-5{background:linear-gradient(135deg,#faf5ff,#f3e8ff);border:1px solid rgba(168,85,247,0.25);color:#581c87;}
+  .cat-6{background:linear-gradient(135deg,#fff7ed,#ffedd5);border:1px solid rgba(249,115,22,0.25);color:#9a3412;}
+  .cat-7{background:linear-gradient(135deg,#eff6ff,#dbeafe);border:1px solid rgba(59,130,246,0.25);color:#1e3a8a;}
+  .cat-sub{background:linear-gradient(135deg,#f5f3ff,#ede9fe);border:1px solid rgba(139,92,246,0.3);color:#4c1d95;}
+  .cat-opp{background:linear-gradient(135deg,#ecfdf5,#d1fae5);border:1px solid rgba(16,185,129,0.3);color:#065f46;}
+  .cat-sk{background:linear-gradient(135deg,#fff7ed,#ffedd5);border:1px solid rgba(249,115,22,0.3);color:#9a3412;}
+  .m-stats{
+    display:flex;gap:6px;margin-top:4px;
+  }
+  .m-stat{
+    flex:1;background:rgba(255,255,255,0.7);border:1px solid rgba(139,92,246,0.15);
+    border-radius:10px;padding:8px;text-align:center;
+  }
+  .m-stat .n{font-size:16px;font-weight:900;color:#6366f1;}
+  .m-stat .l{font-size:8px;color:#94a3b8;text-transform:uppercase;letter-spacing:0.5px;}
+
+  /* main area */
+  .m-main{
+    flex:1;padding:16px 18px;
+    display:flex;flex-direction:column;gap:12px;
+    overflow:hidden;
+  }
+
+  /* chips row */
+  .m-chips{display:flex;flex-wrap:wrap;gap:6px;}
+  .m-chip{
+    background:rgba(255,255,255,0.75);
+    border:1px solid rgba(139,92,246,0.2);
+    border-radius:16px;padding:5px 12px;
+    font-size:11px;font-weight:600;color:#4f46e5;
+  }
+
+  /* chat window */
+  .m-chat{
+    flex:1;
+    background:rgba(255,255,255,0.55);
+    backdrop-filter:blur(14px);
+    border:1.5px solid rgba(255,255,255,0.9);
+    border-radius:16px;padding:14px;
+    display:flex;flex-direction:column;gap:10px;
+    min-height:240px;
+    box-shadow:0 4px 20px rgba(99,102,241,0.07);
+  }
+  .m-msg{display:flex;gap:8px;align-items:flex-start;}
+  .m-msg.user{flex-direction:row-reverse;}
+  .m-av{
+    width:28px;height:28px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    font-size:13px;flex-shrink:0;
+  }
+  .m-av.bot{background:linear-gradient(135deg,#6366f1,#8b5cf6);box-shadow:0 2px 8px rgba(99,102,241,0.3);}
+  .m-av.usr{background:linear-gradient(135deg,#0ea5e9,#06b6d4);box-shadow:0 2px 8px rgba(14,165,233,0.3);}
+  .m-bub{
+    max-width:72%;padding:9px 13px;border-radius:14px;font-size:11px;line-height:1.6;
+  }
+  .m-bub.bot{background:rgba(255,255,255,0.9);border:1px solid rgba(139,92,246,0.15);color:var(--text);border-top-left-radius:3px;}
+  .m-bub.usr{background:linear-gradient(135deg,#6366f1,#8b5cf6);color:#fff;border-top-right-radius:3px;}
+  .m-res-card{
+    background:rgba(240,245,255,0.9);border:1px solid rgba(139,92,246,0.12);
+    border-radius:9px;padding:7px 10px;margin-top:6px;
+    display:flex;align-items:center;gap:7px;font-size:10px;
+  }
+  .m-res-card .rc-t{font-weight:700;color:#1e1b4b;}
+  .m-res-card .rc-l{color:#4f46e5;font-size:9px;}
+
+  /* input bar */
+  .m-input{
+    display:flex;gap:8px;align-items:center;
+    background:rgba(255,255,255,0.8);
+    border:1.5px solid rgba(139,92,246,0.2);
+    border-radius:14px;padding:9px 14px;
+    box-shadow:0 2px 12px rgba(99,102,241,0.07);
+  }
+  .m-input .ph{flex:1;font-size:12px;color:#94a3b8;}
+  .m-input .sbtn{
+    background:linear-gradient(135deg,#6366f1,#8b5cf6);
+    color:#fff;border-radius:10px;padding:7px 16px;
+    font-size:11px;font-weight:700;
+    box-shadow:0 2px 10px rgba(99,102,241,0.3);
+  }
+
+  /* ══════ SKILLS POPUP MOCKUP ══════ */
+  .popup-mockup{
+    position:absolute;top:76px;right:18px;
+    width:320px;
+    background:rgba(255,255,255,0.96);
+    border:1.5px solid rgba(249,115,22,0.25);
+    border-radius:18px;
+    box-shadow:0 12px 48px rgba(99,102,241,0.15),0 4px 16px rgba(249,115,22,0.1);
+    overflow:hidden;
+    z-index:10;
+    animation:slideD 0.4s ease;
+  }
+  @keyframes slideD{from{opacity:0;transform:translateY(-16px) scale(0.97);}to{opacity:1;transform:translateY(0) scale(1);}}
+  .pop-head{
+    background:linear-gradient(135deg,#fff7ed,#ffedd5);
+    padding:12px 16px;
+    display:flex;align-items:center;justify-content:space-between;
+    border-bottom:1px solid rgba(249,115,22,0.12);
+  }
+  .pop-head h3{font-size:13px;font-weight:800;color:#9a3412;}
+  .pop-head p{font-size:10px;color:#c2410c;}
+  .pop-close{
+    background:rgba(249,115,22,0.1);border:1px solid rgba(249,115,22,0.2);
+    border-radius:6px;color:#c2410c;font-size:12px;
+    width:24px;height:24px;display:flex;align-items:center;justify-content:center;
+  }
+  .pop-filters{
+    display:flex;gap:5px;flex-wrap:wrap;
+    padding:9px 14px;border-bottom:1px solid rgba(0,0,0,0.05);
+    background:rgba(255,255,255,0.5);
+  }
+  .pop-f{
+    padding:3px 9px;border-radius:14px;font-size:10px;font-weight:700;
+    border:1px solid rgba(249,115,22,0.2);color:#c2410c;background:transparent;
+  }
+  .pop-f.active{background:#f97316;color:#fff;border-color:#f97316;}
+  .pop-list{padding:10px 14px;display:flex;flex-direction:column;gap:7px;max-height:200px;overflow:hidden;}
+  .pop-skill{
+    background:rgba(255,255,255,0.85);border:1px solid rgba(249,115,22,0.12);
+    border-radius:10px;padding:9px 11px;display:flex;align-items:center;gap:8px;
+  }
+  .pop-skill .sk-ico{font-size:16px;}
+  .pop-skill .sk-n{font-size:11px;font-weight:700;color:#1e1b4b;}
+  .pop-skill .sk-t{font-size:9px;font-weight:700;padding:1px 6px;border-radius:8px;}
+  .pop-skill .sk-d{font-size:9px;color:#64748b;margin-top:2px;}
+
+  /* ══════ COLOUR PALETTE ══════ */
+  .palette-grid{
+    display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px;
+    margin-bottom:40px;
+  }
+  .swatch{border-radius:14px;overflow:hidden;box-shadow:var(--shadow);}
+  .swatch .color{height:70px;}
+  .swatch .info{
+    padding:10px 12px;background:rgba(255,255,255,0.85);
+    backdrop-filter:blur(8px);
+    border-top:1px solid rgba(255,255,255,0.9);
+  }
+  .swatch .info .name{font-size:12px;font-weight:700;color:var(--text);}
+  .swatch .info .hex{font-size:10px;color:var(--muted);font-family:monospace;}
+  .swatch .info .usage{font-size:9px;color:var(--muted);margin-top:2px;}
+
+  /* ══════ TYPOGRAPHY ══════ */
+  .type-row{
+    background:var(--white);backdrop-filter:blur(14px);
+    border:1.5px solid rgba(255,255,255,0.95);
+    border-radius:16px;padding:20px 24px;
+    margin-bottom:12px;
+    box-shadow:var(--shadow);
+    display:flex;align-items:center;gap:20px;flex-wrap:wrap;
+  }
+  .type-row .tr-meta{width:160px;flex-shrink:0;}
+  .tr-meta .t-name{font-size:12px;font-weight:700;color:var(--accent);}
+  .tr-meta .t-spec{font-size:10px;color:var(--muted);}
+  .type-row .tr-sample{flex:1;}
+
+  /* ══════ COMPONENT GRID ══════ */
+  .comp-grid{
+    display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px;
+    margin-bottom:40px;
+  }
+  .comp-card{
+    background:var(--white);backdrop-filter:blur(14px);
+    border:1.5px solid rgba(255,255,255,0.95);
+    border-radius:18px;padding:20px;
+    box-shadow:var(--shadow);
+  }
+  .comp-card h4{font-size:12px;font-weight:800;color:var(--accent);margin-bottom:14px;
+    text-transform:uppercase;letter-spacing:0.8px;}
+
+  /* ══════ SECTION DIVIDER ══════ */
+  .divider{
+    display:flex;align-items:center;gap:14px;margin:36px 0 24px;
+  }
+  .divider .line{flex:1;height:1.5px;background:linear-gradient(90deg,transparent,rgba(139,92,246,0.2),transparent);}
+  .divider .title{
+    font-size:13px;font-weight:800;color:var(--accent);
+    text-transform:uppercase;letter-spacing:1px;white-space:nowrap;
+  }
+
+  /* ══════ ICON GRID ══════ */
+  .icon-grid{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:40px;}
+  .icon-item{
+    background:var(--white);backdrop-filter:blur(8px);
+    border:1.5px solid rgba(255,255,255,0.95);
+    border-radius:14px;padding:12px 16px;
+    display:flex;flex-direction:column;align-items:center;gap:5px;
+    font-size:26px;min-width:80px;box-shadow:var(--shadow);
+  }
+  .icon-item span{font-size:10px;color:var(--muted);font-weight:600;}
+
+  /* ══════ SPACING ══════ */
+  .spacing-row{display:flex;align-items:center;gap:14px;margin-bottom:8px;flex-wrap:wrap;}
+  .sp-box{display:flex;flex-direction:column;align-items:center;gap:4px;}
+  .sp-vis{background:linear-gradient(135deg,#6366f1,#8b5cf6);border-radius:4px;}
+  .sp-label{font-size:10px;color:var(--muted);font-weight:600;}
+
+  /* footer */
+  .footer{
+    text-align:center;margin-top:30px;font-size:12px;color:#94a3b8;
+    padding-bottom:20px;
+  }
+
+  @media(max-width:700px){
+    .m-body{flex-direction:column;}
+    .m-sidebar{width:100%;flex-direction:row;flex-wrap:wrap;max-height:160px;}
+    .design-title h1{font-size:26px;}
+    .popup-mockup{display:none;}
+  }
+
+  /* old styles removed */
+  .old-body-placeholder{display:none;}
+  /* ── animated background OLD ── */
+  .old-before-placeholder{
+    content:'';position:fixed;inset:0;
+    background:
+      radial-gradient(ellipse 70% 60% at 0% 0%,   rgba(186,230,253,0.9) 0%,transparent 55%),
+      radial-gradient(ellipse 60% 55% at 100% 0%,  rgba(233,213,255,0.85) 0%,transparent 55%),
+      radial-gradient(ellipse 65% 55% at 100% 100%,rgba(187,247,208,0.8) 0%,transparent 55%),
+      radial-gradient(ellipse 60% 50% at 0% 100%,  rgba(254,215,170,0.8) 0%,transparent 55%),
+      radial-gradient(ellipse 80% 70% at 50% 50%,  rgba(224,231,255,0.7) 0%,transparent 65%);
+    background-color:#eef2ff;
+    animation:aurora 14s ease-in-out infinite alternate;
+    z-index:0;pointer-events:none;
+  }
+  @keyframes aurora{
+    0%  {filter:hue-rotate(0deg)   saturate(1)   brightness(1);}
+    50% {filter:hue-rotate(25deg)  saturate(1.15) brightness(1.04);}
+    100%{filter:hue-rotate(-20deg) saturate(1.2)  brightness(1.02);}
+  }
+
+  /* ── page wrapper ── */
+  .page{position:relative;z-index:1;padding:30px 20px 60px;}
+
+  /* ── page title ── */
+  .page-title{
+    text-align:center;margin-bottom:40px;
+  }
+  .page-title h1{
+    font-size:32px;font-weight:800;letter-spacing:1px;
+    background:linear-gradient(90deg,#0ea5e9,#8b5cf6,#ec4899);
+    -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  }
+  .page-title p{font-size:14px;color:#6366f1;margin-top:6px;}
+
+  /* ── section card ── */
+  .wf-section{
+    background:rgba(255,255,255,0.7);
+    backdrop-filter:blur(14px);
+    border:1px solid rgba(255,255,255,0.9);
+    border-radius:20px;
+    padding:24px 28px;
+    margin-bottom:28px;
+    max-width:960px;
+    margin-left:auto;margin-right:auto;
+    box-shadow:0 4px 24px rgba(99,102,241,0.09);
+  }
+  .wf-section h2{
+    font-size:16px;font-weight:800;margin-bottom:18px;
+    display:flex;align-items:center;gap:10px;
+    border-bottom:2px solid rgba(139,92,246,0.15);
+    padding-bottom:10px;
+  }
+  .wf-section h2 .num{
+    background:linear-gradient(135deg,#6366f1,#8b5cf6);
+    color:#fff;width:28px;height:28px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    font-size:13px;flex-shrink:0;
+  }
+
+  /* ── flow row ── */
+  .flow{display:flex;align-items:flex-start;flex-wrap:wrap;gap:6px;}
+  .flow.col{flex-direction:column;align-items:flex-start;}
+
+  /* ── node types ── */
+  .node{
+    border-radius:12px;padding:10px 16px;font-size:13px;
+    font-weight:600;text-align:center;min-width:130px;
+    box-shadow:0 2px 10px rgba(0,0,0,0.07);
+    line-height:1.4;
+  }
+  .node.start  {background:linear-gradient(135deg,#6366f1,#8b5cf6);color:#fff;}
+  .node.action {background:rgba(255,255,255,0.85);border:1.5px solid rgba(139,92,246,0.25);color:#1e1b4b;}
+  .node.result {background:linear-gradient(135deg,#dcfce7,#bbf7d0);border:1.5px solid rgba(34,197,94,0.3);color:#14532d;}
+  .node.trigger{background:linear-gradient(135deg,#fef9c3,#fde68a);border:1.5px solid rgba(234,179,8,0.3);color:#78350f;}
+  .node.data   {background:linear-gradient(135deg,#e0f2fe,#bae6fd);border:1.5px solid rgba(14,165,233,0.3);color:#0c4a6e;}
+  .node.warn   {background:linear-gradient(135deg,#fff1f2,#fecdd3);border:1.5px solid rgba(244,63,94,0.3);color:#9f1239;}
+  .node.purple {background:linear-gradient(135deg,#f3e8ff,#e9d5ff);border:1.5px solid rgba(168,85,247,0.3);color:#581c87;}
+  .node.orange {background:linear-gradient(135deg,#fff7ed,#ffedd5);border:1.5px solid rgba(249,115,22,0.3);color:#9a3412;}
+  .node.teal   {background:linear-gradient(135deg,#ecfdf5,#d1fae5);border:1.5px solid rgba(16,185,129,0.3);color:#065f46;}
+  .node.pink   {background:linear-gradient(135deg,#fdf2f8,#fce7f3);border:1.5px solid rgba(236,72,153,0.3);color:#831843;}
+  .node.sky    {background:linear-gradient(135deg,#f0f9ff,#e0f2fe);border:1.5px solid rgba(14,165,233,0.3);color:#0369a1;}
+
+  /* arrow */
+  .arr{
+    font-size:20px;color:#a5b4fc;display:flex;
+    align-items:center;justify-content:center;flex-shrink:0;
+    padding:0 2px;
+  }
+  .arr.down{transform:rotate(90deg);}
+  .arr.v{writing-mode:vertical-lr;transform:rotate(180deg);padding:2px 0;}
+
+  /* ── grid layout ── */
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+  .grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;}
+  .grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;}
+  @media(max-width:700px){
+    .grid2,.grid3,.grid4{grid-template-columns:1fr;}
+  }
+
+  /* ── sub-label ── */
+  .lbl{
+    font-size:11px;font-weight:700;text-transform:uppercase;
+    letter-spacing:1px;color:#94a3b8;margin:10px 0 6px;
+  }
+
+  /* ── connector line ── */
+  .line{
+    border-left:2px dashed rgba(139,92,246,0.3);
+    margin-left:20px;padding-left:16px;
+    margin-top:6px;margin-bottom:6px;
+  }
+
+  /* ── badge ── */
+  .badge{
+    display:inline-flex;align-items:center;gap:5px;
+    border-radius:20px;padding:4px 12px;font-size:12px;font-weight:600;
+    margin:3px;
+  }
+  .badge.blue  {background:#dbeafe;color:#1d4ed8;}
+  .badge.green {background:#dcfce7;color:#15803d;}
+  .badge.purple{background:#ede9fe;color:#6d28d9;}
+  .badge.red   {background:#fee2e2;color:#b91c1c;}
+  .badge.amber {background:#fef3c7;color:#92400e;}
+  .badge.pink  {background:#fce7f3;color:#831843;}
+  .badge.teal  {background:#ccfbf1;color:#0f766e;}
+
+  /* ── tree list ── */
+  .tree{list-style:none;padding:0;}
+  .tree li{
+    display:flex;align-items:flex-start;gap:8px;
+    padding:7px 10px;border-radius:10px;margin-bottom:5px;
+    font-size:13px;font-weight:500;
+    background:rgba(255,255,255,0.6);
+    border:1px solid rgba(255,255,255,0.9);
+    transition:background 0.2s;
+  }
+  .tree li:hover{background:rgba(139,92,246,0.06);}
+  .tree li .arrow{color:#8b5cf6;font-weight:800;flex-shrink:0;}
+  .tree li .desc{color:#64748b;font-size:11px;margin-top:2px;}
+
+  /* ── highlight box ── */
+  .highlight{
+    background:rgba(99,102,241,0.06);
+    border:1px solid rgba(99,102,241,0.15);
+    border-radius:12px;padding:14px 18px;margin-top:10px;
+    font-size:13px;line-height:1.7;color:#374151;
+  }
+  .highlight strong{color:#4f46e5;}
+
+  /* ── step row ── */
+  .steps{display:flex;flex-direction:column;gap:10px;}
+  .step{
+    display:flex;align-items:flex-start;gap:12px;
+    background:rgba(255,255,255,0.65);
+    border:1px solid rgba(255,255,255,0.9);
+    border-radius:12px;padding:12px 16px;
+  }
+  .step .snum{
+    background:linear-gradient(135deg,#6366f1,#8b5cf6);
+    color:#fff;border-radius:50%;width:26px;height:26px;
+    display:flex;align-items:center;justify-content:center;
+    font-size:12px;font-weight:800;flex-shrink:0;
+  }
+  .step .stext{font-size:13px;font-weight:600;color:#1e1b4b;line-height:1.5;}
+  .step .sdesc{font-size:11px;color:#64748b;margin-top:3px;}
+
+  /* ── category showcase ── */
+  .cat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px;}
+  .cat-item{
+    border-radius:14px;padding:14px;text-align:center;
+    font-size:13px;font-weight:700;
+    box-shadow:0 2px 10px rgba(0,0,0,0.06);transition:transform 0.2s;
+  }
+  .cat-item:hover{transform:translateY(-3px);}
+  .cat-item .icon{font-size:24px;margin-bottom:6px;}
+  .cat-item .name{margin-bottom:3px;}
+  .cat-item .sub{font-size:10px;opacity:0.7;font-weight:400;}
+
+  /* ── response flow box ── */
+  .resp-box{
+    border-radius:14px;padding:14px;font-size:12px;font-weight:600;
+    display:flex;flex-direction:column;gap:6px;
+    box-shadow:0 2px 10px rgba(0,0,0,0.05);
+  }
+  .resp-box .rh{font-size:13px;font-weight:800;margin-bottom:4px;}
+  .resp-box .ri{display:flex;align-items:center;gap:6px;font-weight:500;color:#374151;}
+  .resp-box .ri span{font-size:16px;}
+
+  /* ── keyword pills ── */
+  .kw{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;}
+  .kw span{
+    background:rgba(99,102,241,0.1);border:1px solid rgba(99,102,241,0.2);
+    border-radius:20px;padding:3px 10px;font-size:11px;color:#4f46e5;font-weight:600;
+  }
+
+  /* source card */
+  .src-card{
+    background:rgba(255,255,255,0.75);border:1.5px solid rgba(255,255,255,0.9);
+    border-radius:12px;padding:10px 14px;font-size:12px;
+    display:flex;align-items:center;gap:8px;
+    box-shadow:0 2px 8px rgba(0,0,0,0.05);
+  }
+  .src-card .sico{font-size:18px;}
+  .src-card .sname{font-weight:700;color:#1e1b4b;font-size:13px;}
+  .src-card .slink{font-size:11px;color:#6366f1;}
+
+  /* footer */
+  .footer{
+    text-align:center;margin-top:20px;font-size:12px;color:#94a3b8;
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- Title -->
+  <div class="page-title">
+    <h1>📚 Digital Library — Complete Workflow</h1>
+    <p>Full system workflow in a single file &nbsp;•&nbsp; Built for students &amp; citizens</p>
+  </div>
+
+  <!-- ══════════════════════════════════════════ -->
+  <!-- SECTION 1: Page Load -->
+  <!-- ══════════════════════════════════════════ -->
+  <div class="wf-section">
+    <h2><span class="num">1</span> Page Load Sequence</h2>
+    <div class="steps">
+      <div class="step">
+        <div class="snum">①</div>
+        <div><div class="stext">Browser loads <code>harshit.html</code></div>
+          <div class="sdesc">Single HTML file — no server, no backend required</div></div>
+      </div>
+      <div class="step">
+        <div class="snum">②</div>
+        <div><div class="stext">Google Fonts (Inter) + CSS animations initialize</div>
+          <div class="sdesc">Animated light multicolour aurora background starts rendering</div></div>
+      </div>
+      <div class="step">
+        <div class="snum">③</div>
+        <div><div class="stext">JavaScript data arrays load into memory</div>
+          <div class="sdesc">KB{} · OPPS[] · SKILLS[] — all local, no API calls</div></div>
+      </div>
+      <div class="step">
+        <div class="snum">④</div>
+        <div><div class="stext">⚡ Tech Skills popup auto-opens after 1 second</div>
+          <div class="sdesc">window.addEventListener('load', () => setTimeout(toggleSkillsPopup, 1000))</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════ -->
+  <!-- SECTION 2: Layout -->
+  <!-- ══════════════════════════════════════════ -->
+  <div class="wf-section">
+    <h2><span class="num">2</span> Page Layout Structure</h2>
+    <div style="overflow-x:auto;">
+      <table style="width:100%;border-collapse:collapse;font-size:13px;">
+        <tr>
+          <td colspan="3" style="background:linear-gradient(135deg,rgba(255,255,255,0.7),rgba(240,235,255,0.8));border:1.5px solid rgba(139,92,246,0.2);border-radius:14px;padding:14px;text-align:center;font-weight:800;font-size:15px;">
+            📚 HEADER — Digital Library title (centre) &nbsp;|&nbsp; ⚡ Tech Skills (left) &nbsp;|&nbsp; 📖 Wikipedia (right)
+          </td>
+        </tr>
+        <tr><td colspan="3" style="height:10px;"></td></tr>
+        <tr>
+          <td style="width:260px;vertical-align:top;background:rgba(255,255,255,0.6);border:1.5px solid rgba(139,92,246,0.15);border-radius:14px;padding:14px;">
+            <div style="font-weight:800;font-size:13px;margin-bottom:8px;color:#6366f1;">SIDEBAR (left)</div>
+            <div style="font-size:12px;line-height:2;">
+              🏥 Healthcare<br>🎓 Education<br>🏠 Housing<br>💼 Employment<br>⚖️ Legal Aid<br>🍎 Food Assist.<br>🚌 Transport<br>🔭 Explore Subjects<br>🚀 Opportunities<br>⚡ Tech Skills<br><br>📊 Stats (50+ / 24/7)
+            </div>
+          </td>
+          <td style="width:18px;"></td>
+          <td style="vertical-align:top;background:rgba(255,255,255,0.6);border:1.5px solid rgba(139,92,246,0.15);border-radius:14px;padding:14px;">
+            <div style="font-weight:800;font-size:13px;margin-bottom:8px;color:#6366f1;">MAIN AREA (right)</div>
+            <div style="font-size:12px;background:rgba(240,245,255,0.7);border-radius:10px;padding:10px;margin-bottom:8px;">
+              🔵 Quick Chips — shortcut buttons for most common queries
+            </div>
+            <div style="font-size:12px;background:rgba(245,243,255,0.7);border-radius:10px;padding:10px;margin-bottom:8px;">
+              🟣 Active Panel — Subject / Opportunities (slides in when opened)
+            </div>
+            <div style="font-size:12px;background:rgba(236,253,245,0.7);border-radius:10px;padding:10px;margin-bottom:8px;">
+              💬 Chat Window — scrollable conversation history
+            </div>
+            <div style="font-size:12px;background:rgba(224,231,255,0.7);border-radius:10px;padding:10px;">
+              ✏️ Input Bar + Send Button — user types questions here
+            </div>
+          </td>
+        </tr>
+      </table>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════ -->
+  <!-- SECTION 3: Category Cards -->
+  <!-- ══════════════════════════════════════════ -->
+  <div class="wf-section">
+    <h2><span class="num">3</span> Sidebar Category Cards → Chat Response</h2>
+    <div class="cat-grid">
+      <div class="cat-item" style="background:linear-gradient(135deg,#fff0f3,#ffe4e8);border:1.5px solid rgba(244,63,94,0.3);">
+        <div class="icon">🏥</div><div class="name" style="color:#9f1239;">Healthcare</div>
+        <div class="sub">Medicaid · CHIP · Clinics · Healthcare.gov</div>
+      </div>
+      <div class="cat-item" style="background:linear-gradient(135deg,#fffbeb,#fef3c7);border:1.5px solid rgba(245,158,11,0.3);">
+        <div class="icon">🎓</div><div class="name" style="color:#78350f;">Education</div>
+        <div class="sub">FAFSA · Pell Grant · GED · Digital Literacy</div>
+      </div>
+      <div class="cat-item" style="background:linear-gradient(135deg,#f0f9ff,#e0f2fe);border:1.5px solid rgba(14,165,233,0.3);">
+        <div class="icon">🏠</div><div class="name" style="color:#0c4a6e;">Housing</div>
+        <div class="sub">HUD · Section 8 · Shelter · Eviction Help</div>
+      </div>
+      <div class="cat-item" style="background:linear-gradient(135deg,#f0fdf4,#dcfce7);border:1.5px solid rgba(34,197,94,0.3);">
+        <div class="icon">💼</div><div class="name" style="color:#14532d;">Employment</div>
+        <div class="sub">CareerOneStop · Unemployment · Job Corps</div>
+      </div>
+      <div class="cat-item" style="background:linear-gradient(135deg,#faf5ff,#f3e8ff);border:1.5px solid rgba(168,85,247,0.3);">
+        <div class="icon">⚖️</div><div class="name" style="color:#581c87;">Legal Aid</div>
+        <div class="sub">LSC · LawHelp · ACLU · Court Help</div>
+      </div>
+      <div class="cat-item" style="background:linear-gradient(135deg,#fff7ed,#ffedd5);border:1.5px solid rgba(249,115,22,0.3);">
+        <div class="icon">🍎</div><div class="name" style="color:#9a3412;">Food Assist.</div>
+        <div class="sub">SNAP · WIC · Food Banks · School Meals</div>
+      </div>
+      <div class="cat-item" style="background:linear-gradient(135deg,#eff6ff,#dbeafe);border:1.5px solid rgba(59,130,246,0.3);">
+        <div class="icon">🚌</div><div class="name" style="color:#1e3a8a;">Transport</div>
+        <div class="sub">Transit · Medicaid Rides · Senior · Bike Share</div>
+      </div>
+      <div class="cat-item" style="background:linear-gradient(135deg,#f5f3ff,#ede9fe);border:1.5px solid rgba(139,92,246,0.3);">
+        <div class="icon">🔭</div><div class="name" style="color:#4c1d95;">Explore Subjects</div>
+        <div class="sub">Opens subject search panel</div>
+      </div>
+      <div class="cat-item" style="background:linear-gradient(135deg,#ecfdf5,#d1fae5);border:1.5px solid rgba(16,185,129,0.3);">
+        <div class="icon">🚀</div><div class="name" style="color:#065f46;">Opportunities</div>
+        <div class="sub">Opens opportunities panel</div>
+      </div>
+      <div class="cat-item" style="background:linear-gradient(135deg,#fff7ed,#ffedd5);border:1.5px solid rgba(249,115,22,0.3);">
+        <div class="icon">⚡</div><div class="name" style="color:#9a3412;">Tech Skills</div>
+        <div class="sub">Opens tech skills popup</div>
+      </div>
+    </div>
+    <div class="highlight" style="margin-top:16px;">
+      <strong>How it works:</strong> Each card calls <strong>askCategory(cat)</strong> → which calls <strong>sendChip()</strong> → which calls <strong>sendMessage()</strong> → which calls <strong>detectCategory(text)</strong> → which calls <strong>buildResponse(cat)</strong> → renders resource cards in the chat window.
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════ -->
+  <!-- SECTION 4: Chat Message Flow -->
+  <!-- ══════════════════════════════════════════ -->
+  <div class="wf-section">
+    <h2><span class="num">4</span> Chat Message Processing Flow</h2>
+    <div class="flow col" style="gap:10px;">
+
+      <div class="flow" style="gap:8px;align-items:center;">
+        <div class="node start">User types message</div>
+        <div class="arr">→</div>
+        <div class="node action">Presses Enter / Send</div>
+        <div class="arr">→</div>
+        <div class="node action">appendMessage('user')</div>
+        <div class="arr">→</div>
+        <div class="node trigger">showTyping() ···</div>
+      </div>
+
+      <div style="margin-left:24px;color:#8b5cf6;font-size:13px;font-weight:700;">↓ 900ms delay (simulated AI thinking)</div>
+
+      <!-- decision tree -->
+      <div style="background:rgba(255,255,255,0.65);border:1.5px solid rgba(139,92,246,0.15);border-radius:16px;padding:18px;">
+        <div class="lbl">🔀 detectCategory(text) — decision tree</div>
+        <ul class="tree">
+          <li>
+            <span class="arrow">→</span>
+            <div>
+              <div>Keyword match: health / medic / doctor / clinic</div>
+              <div class="desc">Returns: <strong>'healthcare'</strong> → buildResponse() → 4 resource cards with .gov links</div>
+            </div>
+          </li>
+          <li>
+            <span class="arrow">→</span>
+            <div>
+              <div>Keyword match: school / college / fafsa / scholarship / degree</div>
+              <div class="desc">Returns: <strong>'education'</strong> → buildResponse() → FAFSA, Pell Grant, GED, Digital Literacy</div>
+            </div>
+          </li>
+          <li>
+            <span class="arrow">→</span>
+            <div>
+              <div>Keyword match: hous / rent / shelter / evict / homeless</div>
+              <div class="desc">Returns: <strong>'housing'</strong> → buildResponse() → HUD, Section 8, Shelter, Eviction</div>
+            </div>
+          </li>
+          <li>
+            <span class="arrow">→</span>
+            <div>
+              <div>Keyword match: job / work / employ / career / resume</div>
+              <div class="desc">Returns: <strong>'employment'</strong> → buildResponse() → CareerOneStop, Job Corps</div>
+            </div>
+          </li>
+          <li>
+            <span class="arrow">→</span>
+            <div>
+              <div>Keyword match: legal / lawyer / court / rights / law</div>
+              <div class="desc">Returns: <strong>'legal aid'</strong> → buildResponse() → LSC, LawHelp, ACLU</div>
+            </div>
+          </li>
+          <li>
+            <span class="arrow">→</span>
+            <div>
+              <div>Keyword match: food / hungry / snap / wic / grocery / meal</div>
+              <div class="desc">Returns: <strong>'food assistance'</strong> → buildResponse() → SNAP, WIC, Food Banks</div>
+            </div>
+          </li>
+          <li>
+            <span class="arrow">→</span>
+            <div>
+              <div>Keyword match: bus / transit / transport / ride / train</div>
+              <div class="desc">Returns: <strong>'transportation'</strong> → buildResponse() → Public transit, Medicaid Rides</div>
+            </div>
+          </li>
+          <li>
+            <span class="arrow">→</span>
+            <div>
+              <div>Keyword match: opportunit / internship / scholarship / tech news</div>
+              <div class="desc">Returns: <strong>'opportunities'</strong> → toggleOppsPanel() (opens green panel)</div>
+            </div>
+          </li>
+          <li style="background:rgba(245,243,255,0.8);">
+            <span class="arrow" style="color:#a855f7;">→</span>
+            <div>
+              <div>Pattern: "tell me about X" / "what is X" / "explain X"</div>
+              <div class="desc">subjectMatch regex → <strong>buildSubjectResponse(topic)</strong> → 6 web source cards</div>
+            </div>
+          </li>
+          <li style="background:rgba(254,215,170,0.4);">
+            <span class="arrow" style="color:#f97316;">→</span>
+            <div>
+              <div>No match → fallbackResponse(text)</div>
+              <div class="desc">Handles: hi/hello · thank you · 211 · emergency · veteran · disability · immigrant</div>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════ -->
+  <!-- SECTION 5: Subject Explorer -->
+  <!-- ══════════════════════════════════════════ -->
+  <div class="wf-section">
+    <h2><span class="num">5</span> 🔭 Explore Subjects Panel Workflow</h2>
+    <div class="grid2">
+      <div>
+        <div class="lbl">Trigger</div>
+        <ul class="tree">
+          <li><span class="arrow">→</span><div>Click sidebar card <strong>"🔭 Explore Subjects"</strong></div></li>
+          <li><span class="arrow">→</span><div>Click chip <strong>"🔭 Explore Subjects"</strong></div></li>
+          <li><span class="arrow">→</span><div>Type <em>"tell me about [topic]"</em> in chat</div></li>
+          <li><span class="arrow">→</span><div>Type <em>"what is [topic]"</em> or <em>"explain [topic]"</em></div></li>
+        </ul>
+        <div class="lbl" style="margin-top:12px;">Quick Topic Tags</div>
+        <div style="display:flex;flex-wrap:wrap;gap:5px;">
+          <span class="badge purple">🤖 AI</span>
+          <span class="badge blue">🌍 Climate Change</span>
+          <span class="badge pink">🫀 Human Anatomy</span>
+          <span class="badge red">⚔️ WW2</span>
+          <span class="badge teal">⚛️ Quantum Physics</span>
+          <span class="badge amber">🚀 Space</span>
+          <span class="badge blue">🗳️ Democracy</span>
+          <span class="badge purple">🔗 Blockchain</span>
+          <span class="badge pink">🧠 Psychology</span>
+          <span class="badge green">⚡ Renewable Energy</span>
+        </div>
+      </div>
+      <div>
+        <div class="lbl">Output — 6 Web Source Cards</div>
+        <div style="display:flex;flex-direction:column;gap:7px;">
+          <div class="src-card"><span class="sico">📖</span><div><div class="sname">Wikipedia</div><div class="slink">en.wikipedia.org/wiki/{topic}</div></div></div>
+          <div class="src-card"><span class="sico">🔍</span><div><div class="sname">Google Search</div><div class="slink">google.com/search?q={topic} + news</div></div></div>
+          <div class="src-card"><span class="sico">🎓</span><div><div class="sname">Khan Academy</div><div class="slink">khanacademy.org/search?q={topic}</div></div></div>
+          <div class="src-card"><span class="sico">📰</span><div><div class="sname">Google Scholar</div><div class="slink">scholar.google.com/scholar?q={topic}</div></div></div>
+          <div class="src-card"><span class="sico">🎬</span><div><div class="sname">YouTube</div><div class="slink">youtube.com/results?q={topic}</div></div></div>
+          <div class="src-card"><span class="sico">📚</span><div><div class="sname">Internet Archive</div><div class="slink">archive.org/search?q={topic}</div></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════ -->
+  <!-- SECTION 6: Opportunities Panel -->
+  <!-- ══════════════════════════════════════════ -->
+  <div class="wf-section">
+    <h2><span class="num">6</span> 🚀 Opportunities Panel Workflow</h2>
+    <div class="grid2">
+      <div>
+        <div class="lbl">Trigger</div>
+        <ul class="tree">
+          <li><span class="arrow">→</span><div>Click sidebar <strong>"🚀 Opportunities"</strong> card</div></li>
+          <li><span class="arrow">→</span><div>Click chip <strong>"🚀 Opportunities"</strong></div></li>
+          <li><span class="arrow">→</span><div>Type <em>opportunity / internship / scholarship</em> in chat</div></li>
+        </ul>
+        <div class="lbl" style="margin-top:12px;">Filter Tabs</div>
+        <div style="display:flex;flex-wrap:wrap;gap:6px;">
+          <span class="badge blue">All</span>
+          <span class="badge purple">💻 Tech</span>
+          <span class="badge amber">🎓 Scholarships</span>
+          <span class="badge green">💼 Internships</span>
+          <span class="badge red">🏆 Competitions</span>
+          <span class="badge teal">🌍 Programs</span>
+        </div>
+      </div>
+      <div>
+        <div class="lbl">12 Opportunity Cards Shown</div>
+        <div style="display:flex;flex-direction:column;gap:6px;font-size:12px;">
+          <div class="src-card"><span class="sico">🤖</span><div><div class="sname">Google Summer of Code</div><div class="slink">Paid OSS internship · up to $6,600</div></div></div>
+          <div class="src-card"><span class="sico">🎓</span><div><div class="sname">Gates Scholarship</div><div class="slink">Full scholarship · minority students</div></div></div>
+          <div class="src-card"><span class="sico">🚀</span><div><div class="sname">NASA Internship Program</div><div class="slink">Paid STEM · high school to grad</div></div></div>
+          <div class="src-card"><span class="sico">💻</span><div><div class="sname">GitHub Student Pack</div><div class="slink">100+ free dev tools</div></div></div>
+          <div class="src-card"><span class="sico">🏆</span><div><div class="sname">MIT Hacking Medicine</div><div class="slink">Global health hackathon</div></div></div>
+          <div style="text-align:center;font-size:11px;color:#94a3b8;padding:4px;">+ 7 more cards (CERN, Chevening, UN Youth, Google Certs...)</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════ -->
+  <!-- SECTION 7: Tech Skills Popup -->
+  <!-- ══════════════════════════════════════════ -->
+  <div class="wf-section">
+    <h2><span class="num">7</span> ⚡ Tech Skills Popup Workflow</h2>
+    <div class="grid2">
+      <div>
+        <div class="lbl">Trigger</div>
+        <ul class="tree">
+          <li><span class="arrow">→</span><div><strong>Auto-opens 1 second</strong> after page load</div></li>
+          <li><span class="arrow">→</span><div>Click <strong>"⚡ Tech Skills"</strong> button in header</div></li>
+          <li><span class="arrow">→</span><div>Click <strong>"⚡ Tech Skills"</strong> sidebar card</div></li>
+          <li><span class="arrow">→</span><div>Close: click <strong>✕ button</strong> or dark overlay</div></li>
+        </ul>
+        <div class="lbl" style="margin-top:12px;">Filter Tabs</div>
+        <div style="display:flex;flex-wrap:wrap;gap:6px;">
+          <span class="badge amber">All</span>
+          <span class="badge purple">🤖 AI</span>
+          <span class="badge blue">🌐 Web</span>
+          <span class="badge green">📊 Data</span>
+          <span class="badge teal">☁️ Cloud</span>
+          <span class="badge red">🔐 Cyber</span>
+          <span class="badge pink">📱 Mobile</span>
+        </div>
+      </div>
+      <div>
+        <div class="lbl">12 Skill Cards (with category badges)</div>
+        <div style="display:flex;flex-direction:column;gap:6px;font-size:12px;">
+          <div class="src-card"><span class="sico">🤖</span><div><div class="sname">Generative AI &amp; Prompt Engineering</div><div class="slink">DeepLearning.ai · Job trends 2025</div></div></div>
+          <div class="src-card"><span class="sico">⚛️</span><div><div class="sname">React &amp; Next.js</div><div class="slink">nextjs.org/learn · Job market</div></div></div>
+          <div class="src-card"><span class="sico">☁️</span><div><div class="sname">AWS / Azure / GCP Cloud</div><div class="slink">AWS Free Training · Certs worth it?</div></div></div>
+          <div class="src-card"><span class="sico">🔐</span><div><div class="sname">Cybersecurity &amp; Ethical Hacking</div><div class="slink">TryHackMe · Top Certs 2025</div></div></div>
+          <div class="src-card"><span class="sico">📱</span><div><div class="sname">Flutter &amp; Cross-Platform Dev</div><div class="slink">flutter.dev/learn · Job market</div></div></div>
+          <div style="text-align:center;font-size:11px;color:#94a3b8;padding:4px;">+ 7 more (ML, Rust, dbt, Vector DBs, K8s, Zero Trust, Swift)</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════ -->
+  <!-- SECTION 8: Data Architecture -->
+  <!-- ══════════════════════════════════════════ -->
+  <div class="wf-section">
+    <h2><span class="num">8</span> Data Architecture — All Local, No Backend</h2>
+    <div class="grid3">
+      <div class="resp-box" style="background:linear-gradient(135deg,#f0f9ff,#e0f2fe);border:1.5px solid rgba(14,165,233,0.25);">
+        <div class="rh" style="color:#0369a1;">📦 KB{} — Knowledge Base</div>
+        <div class="ri"><span>🏥</span> healthcare — 4 resources</div>
+        <div class="ri"><span>🎓</span> education — 4 resources</div>
+        <div class="ri"><span>🏠</span> housing — 4 resources</div>
+        <div class="ri"><span>💼</span> employment — 4 resources</div>
+        <div class="ri"><span>⚖️</span> legal aid — 4 resources</div>
+        <div class="ri"><span>🍎</span> food assistance — 4 resources</div>
+        <div class="ri"><span>🚌</span> transportation — 4 resources</div>
+        <div style="margin-top:6px;font-size:11px;color:#64748b;">Total: 7 categories × 4 = 28 resources</div>
+      </div>
+      <div class="resp-box" style="background:linear-gradient(135deg,#ecfdf5,#d1fae5);border:1.5px solid rgba(16,185,129,0.25);">
+        <div class="rh" style="color:#065f46;">🚀 OPPS[] — Opportunities</div>
+        <div class="ri"><span>💻</span> 4 Tech cards</div>
+        <div class="ri"><span>🎓</span> 2 Scholarship cards</div>
+        <div class="ri"><span>💼</span> 3 Internship cards</div>
+        <div class="ri"><span>🏆</span> 2 Competition cards</div>
+        <div class="ri"><span>🌍</span> 2 Program cards</div>
+        <div style="margin-top:6px;font-size:11px;color:#64748b;">Total: 12 opportunity cards</div>
+        <div style="margin-top:4px;font-size:11px;color:#64748b;">Each: title · desc · badge · 2 links</div>
+      </div>
+      <div class="resp-box" style="background:linear-gradient(135deg,#fff7ed,#ffedd5);border:1.5px solid rgba(249,115,22,0.25);">
+        <div class="rh" style="color:#9a3412;">⚡ SKILLS[] — Tech Skills</div>
+        <div class="ri"><span>🤖</span> 2 AI skills</div>
+        <div class="ri"><span>🌐</span> 2 Web skills</div>
+        <div class="ri"><span>📊</span> 2 Data skills</div>
+        <div class="ri"><span>☁️</span> 2 Cloud skills</div>
+        <div class="ri"><span>🔐</span> 2 Cyber skills</div>
+        <div class="ri"><span>📱</span> 2 Mobile skills</div>
+        <div style="margin-top:6px;font-size:11px;color:#64748b;">Total: 12 skill cards</div>
+        <div style="margin-top:4px;font-size:11px;color:#64748b;">Each: name · badge · desc · 2 links</div>
+      </div>
+    </div>
+    <div class="highlight" style="margin-top:16px;">
+      <strong>Zero backend.</strong> Everything runs in the browser. No API keys, no servers, no database.
+      All resource links point to real <strong>.gov</strong> and trusted external websites.
+      Subject searches dynamically generate URLs using <strong>encodeURIComponent(topic)</strong>.
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════ -->
+  <!-- SECTION 9: Fallback Responses -->
+  <!-- ══════════════════════════════════════════ -->
+  <div class="wf-section">
+    <h2><span class="num">9</span> Fallback Response Handlers</h2>
+    <div class="grid2">
+      <ul class="tree">
+        <li><span class="arrow">→</span><div><strong>hi / hello / hey</strong><div class="desc">Greeting message from Digital Library</div></div></li>
+        <li><span class="arrow">→</span><div><strong>thank / thanks</strong><div class="desc">Acknowledgement + reminder to call 211</div></div></li>
+        <li><span class="arrow">→</span><div><strong>211</strong><div class="desc">Explains 211 helpline — free, 24/7 social services</div></div></li>
+        <li><span class="arrow">→</span><div><strong>emergency / urgent / crisis</strong><div class="desc">911 · 211 · 988 (Suicide &amp; Crisis Lifeline)</div></div></li>
+      </ul>
+      <ul class="tree">
+        <li><span class="arrow">→</span><div><strong>disability / disabled</strong><div class="desc">SSA.gov · ADA.gov · Vocational Rehab</div></div></li>
+        <li><span class="arrow">→</span><div><strong>veteran / military</strong><div class="desc">VA.gov — healthcare, housing, GI Bill, jobs</div></div></li>
+        <li><span class="arrow">→</span><div><strong>immigrant / immigration / visa</strong><div class="desc">USCIS · ImmigrationAdvocates · ACLU Rights</div></div></li>
+        <li><span class="arrow">→</span><div><strong>(no match)</strong><div class="desc">Helpful guide message listing all categories</div></div></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════ -->
+  <!-- SECTION 10: Responsive + UX -->
+  <!-- ══════════════════════════════════════════ -->
+  <div class="wf-section">
+    <h2><span class="num">10</span> Responsive Behaviour &amp; UX Details</h2>
+    <div class="grid2">
+      <div>
+        <div class="lbl">Screen Size Behaviour</div>
+        <ul class="tree">
+          <li><span class="arrow">→</span><div><strong>&gt; 768px</strong> — sidebar left + main right (side by side)</div></li>
+          <li><span class="arrow">→</span><div><strong>≤ 768px</strong> — sidebar stacks above main, cards wrap</div></li>
+          <li><span class="arrow">→</span><div>Skills popup: <strong>max-width: calc(100vw - 40px)</strong></div></li>
+        </ul>
+        <div class="lbl" style="margin-top:12px;">Animations</div>
+        <ul class="tree">
+          <li><span class="arrow">→</span><div>Background aurora: <strong>14s + 18s</strong> alternating hue shift</div></li>
+          <li><span class="arrow">→</span><div>Cards: <strong>fadeIn</strong> 0.35s on each new chat message</div></li>
+          <li><span class="arrow">→</span><div>Popup: <strong>slideDown + scale</strong> 0.3s cubic-bezier</div></li>
+          <li><span class="arrow">→</span><div>Skills button: <strong>pulse glow</strong> 2.5s infinite</div></li>
+        </ul>
+      </div>
+      <div>
+        <div class="lbl">UX Enhancements</div>
+        <ul class="tree">
+          <li><span class="arrow">→</span><div>Input bar glows on focus (purple border + shadow)</div></li>
+          <li><span class="arrow">→</span><div>Send button disabled while response is loading</div></li>
+          <li><span class="arrow">→</span><div>Typing indicator (3 bouncing dots) shown during delay</div></li>
+          <li><span class="arrow">→</span><div>Chat auto-scrolls to latest message</div></li>
+          <li><span class="arrow">→</span><div>Resource cards have hover border-glow effect</div></li>
+          <li><span class="arrow">→</span><div>Custom scrollbar (purple accent on hover)</div></li>
+          <li><span class="arrow">→</span><div>All external links open in <code>target="_blank"</code></div></li>
+          <li><span class="arrow">→</span><div>Enter key submits message (keyboard accessible)</div></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════ -->
+  <!-- SECTION 11: Complete Flow Summary -->
+  <!-- ══════════════════════════════════════════ -->
+  <div class="wf-section">
+    <h2><span class="num">11</span> End-to-End Summary Flow</h2>
+    <div class="steps">
+      <div class="step"><div class="snum">1</div><div><div class="stext">Open harshit.html in browser</div><div class="sdesc">Background animates, header renders, JS loads all data</div></div></div>
+      <div class="step"><div class="snum">2</div><div><div class="stext">⚡ Tech Skills popup auto-opens (1 second delay)</div><div class="sdesc">Shows 12 trending skills for 2025 with filter tabs</div></div></div>
+      <div class="step"><div class="snum">3</div><div><div class="stext">User dismisses popup → sees main interface</div><div class="sdesc">Header · Sidebar · Quick Chips · Chat Window · Input Bar</div></div></div>
+      <div class="step"><div class="snum">4</div><div><div class="stext">User clicks a sidebar card OR types a question OR clicks a chip</div><div class="sdesc">All three paths lead to sendMessage() → detectCategory()</div></div></div>
+      <div class="step"><div class="snum">5</div><div><div class="stext">Smart routing: category → resources · subject → 6 web sources · fallback → helpful reply</div><div class="sdesc">Typing indicator shows for 900ms then response appears with animation</div></div></div>
+      <div class="step"><div class="snum">6</div><div><div class="stext">User clicks any resource card link → opens trusted external site</div><div class="sdesc">.gov sites · Khan Academy · Wikipedia · YouTube · Google Scholar</div></div></div>
+      <div class="step"><div class="snum">7</div><div><div class="stext">User can also open Opportunities panel or Subject Explorer panel</div><div class="sdesc">Both panels animate open inside the main area, pushing the chat down</div></div></div>
+      <div class="step"><div class="snum">8</div><div><div class="stext">Conversation continues — chat history stays visible, scrollable</div><div class="sdesc">No page reload required — all interactions are fully client-side</div></div></div>
+    </div>
+  </div>
+
+  <div class="footer">
+    📚 Digital Library Workflow · Single-file HTML · Built with pure HTML, CSS &amp; JavaScript
+  </div>
+
+</div>
+</body>
+</html>
